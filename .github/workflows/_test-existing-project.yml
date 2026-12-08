@@ -46,7 +46,7 @@ jobs:
             --repository-url="${{ inputs.repository_url }}" \
             "${{ matrix.magento }}" test-project
 
-      - uses: graycoreio/github-actions-magento2/fix-magento-install@v9.1.0
+      - uses: graycoreio/github-actions-magento2/fix-magento-install@v9.3.0
         with:
           magento_directory: test-project
 
