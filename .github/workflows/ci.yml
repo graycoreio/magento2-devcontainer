@@ -142,12 +142,20 @@ jobs:
       - name: Create Magento project inside container
         run: |
           devcontainer exec --workspace-folder . bash -c '
-            composer create-project \
+            composer create-project --no-install \
               --repository-url=https://mirror.mage-os.org/ \
               "${{ matrix.magento }}" /tmp/magento && \
             cp -r /tmp/magento/. /workspace/ && \
             rm -rf /tmp/magento
           '
+
+      - uses: graycoreio/github-actions-magento2/fix-magento-install@v10.0.0
+        with:
+          magento_directory: .
+
+      - name: Install Magento dependencies inside container
+        run: |
+          devcontainer exec --workspace-folder . bash -c 'cd /workspace && composer install'
 
       - name: Run setup-install.sh
         run: |
